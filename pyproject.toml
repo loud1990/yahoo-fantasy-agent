@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "yahoo-fantasy-agent"
+version = "0.1.0"
+description = "A LangGraph agent that monitors Yahoo Fantasy teams and manages lineups, waivers, and add/drops with human-in-the-loop approval."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "lou" }]
+dependencies = [
+    # Agent / LLM
+    "langgraph>=0.2.50",
+    "langgraph-checkpoint-sqlite>=2.0",
+    "langchain-core>=0.3.20",
+    "langchain-openai>=0.2.10",
+    # Yahoo Fantasy (read + write: roster moves, add/drop)
+    "yahoo-fantasy-api>=2.9.0",
+    "yahoo-oauth>=2.0",
+    # Config / IO
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+    "rich>=13.7",
+    "typer>=0.12",
+    "tenacity>=8.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-mock>=3.12", "ruff>=0.5"]
+
+[project.scripts]
+yfa = "yfa.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/yfa"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
